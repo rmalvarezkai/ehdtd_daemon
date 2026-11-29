@@ -16,7 +16,7 @@ import time
 import datetime
 import pprint # pylint: disable=unused-import
 import yaml
-import psycopg2
+import psycopg
 import pymysql
 from schema import Schema, Or
 
@@ -420,13 +420,9 @@ def check_database_connection(db_type, db_host, db_port, db_name, db_user, db_pa
 
     try:
         if db_type == 'postgresql' or db_type == 'pgsql':
-            conn = psycopg2.connect(
-                host=db_host,
-                port=int(db_port),
-                dbname=db_name,
-                user=db_user,
-                password=db_pass
-            )
+            _con_str = f"host={db_host} port={db_port} dbname={db_name}"
+            _con_str += f" user={db_user} password={db_pass}"
+            conn = psycopg.connect(_con_str)
             conn.close()
             result = True
         elif db_type == 'mysql' or db_type == 'mariadb':
